@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucy Budde — HCI &amp; Design Portfolio</title>
+
+  <!-- Editorial Typography: Newsreader + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-offwhite: #F7F7F7;
+      --bg-card: #FFFFFF;
+      --text-black: #000000;
+      --text-muted: #525252;
+      --border-light: #E5E5E5;
+      --border-dark: #000000;
+      --mauve: #9E6B83;
+      --mauve-dark: #7D5166;
+      --mauve-tint: #F6F0F3;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-white);
+      color: var(--text-black);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--mauve);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--mauve-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--mauve-dark);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      max-width: 820px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--mauve);
+    }
+
+    .hero p.lead {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      background-color: var(--text-black);
+      color: var(--bg-white);
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--text-black);
+      transition: background-color 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--mauve-dark);
+      border-color: var(--mauve-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-white);
+      color: var(--text-black);
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      transition: border-color 0.2s, background-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--mauve);
+      background-color: var(--mauve-tint);
+    }
+
+    /* Section Containers */
+    .section-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 400;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 640px;
+    }
+
+    /* Design Sprints Grid */
+    .sprints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .sprint-card {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .sprint-card:hover {
+      border-color: var(--mauve);
+      transform: translateY(-2px);
+    }
+
+    .sprint-art {
+      width: 100%;
+      height: 190px;
+      background: var(--bg-offwhite);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sprint-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .sprint-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .sprint-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mauve-dark);
+      background: var(--mauve-tint);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .sprint-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0 0 0.65rem;
+    }
+
+    .sprint-body p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem;
+      flex: 1;
+    }
+
+    .sprint-actions {
+      display: flex;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+      align-items: center;
+    }
+
+    .link-btn {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-black);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .link-btn:hover {
+      color: var(--mauve-dark);
+    }
+
+    .medium-pill {
+      margin-left: auto;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      color: var(--text-black);
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .medium-pill:hover {
+      background: var(--mauve-tint);
+      border-color: var(--mauve);
+      color: var(--mauve-dark);
+    }
+
+    /* Editorial Design Manifesto */
+    .manifesto-section {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-offwhite);
+    }
+
+    .manifesto-article {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .manifesto-article h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 0 0 1.75rem;
+    }
+
+    .manifesto-article p {
+      font-family: var(--font-serif);
+      font-size: 1.16rem;
+      line-height: 1.78;
+      color: #171717;
+      margin: 0 0 1.45rem;
+    }
+
+    .principle-block {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .principle-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--mauve-dark);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .principle-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin: 0 0 1rem;
+      color: var(--text-black);
+    }
+
+    /* Uncropped, Natural-Ratio Media Frames */
+    .media-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin: 2rem auto 2.35rem;
+      align-items: start;
+    }
+
+    .media-trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin: 2rem auto 2.35rem;
+      align-items: start;
+    }
+
+    .media-single-figure {
+      margin: 2rem auto 2.35rem;
+      max-width: 680px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .media-card-frame {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .media-card-frame:hover,
+    .media-single-figure:hover {
+      border-color: var(--mauve);
+    }
+
+    .media-natural-wrap {
+      width: 100%;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-natural-wrap img,
+    .media-natural-wrap video,
+    .media-natural-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .slot-fallback {
+      display: none;
+      width: 100%;
+      min-height: 210px;
+      padding: 1.75rem 1.25rem;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.45rem;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFFFFF,
+        #FFFFFF 12px,
+        #F6F0F3 12px,
+        #F6F0F3 24px
+      );
+    }
+
+    .slot-fallback .fallback-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mauve-dark);
+      background: var(--bg-white);
+      border: 1px solid var(--mauve);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .slot-fallback strong {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text-black);
+    }
+
+    .slot-fallback small {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .slot-fallback code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--mauve-dark);
+    }
+
+    .media-card-frame figcaption,
+    .media-single-figure figcaption {
+      padding: 1rem 1.15rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .caption-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mauve-dark);
+      background: var(--mauve-tint);
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.45rem;
+    }
+
+    figcaption strong {
+      color: var(--text-black);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .media-pair-grid,
+      .media-trio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Editorial Scroll-Scrubbed Video Frame (Matches Photo Card Aesthetic) */
+    .video-scroll-track {
+      position: relative;
+      height: 220vh;
+      margin: 2rem auto 2.35rem;
+      max-width: 680px;
+    }
+
+    .sticky-media-figure {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 5.5rem;
+      margin: 0;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .sticky-media-figure:hover {
+      border-color: var(--mauve);
+    }
+
+    .sticky-media-figure video {
+      display: none;
+    }
+
+    /* Single About Me Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .monogram-box {
+      width: 200px;
+      height: 200px;
+      border: 1px solid var(--text-black);
+      border-radius: 12px;
+      background: var(--mauve-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-content h2 {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 400;
+      margin: 0 0 0.75rem;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-offwhite);
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin: 0 0 1rem;
+      max-width: 680px;
+    }
+
+    /* Case Study Reader Modal */
+    dialog.case-modal {
+      width: min(780px, 94vw);
+      max-height: 88vh;
+      border: 1px solid var(--text-black);
+      border-radius: 12px;
+      padding: 0;
+      background: var(--bg-white);
+      color: var(--text-black);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+    }
+
+    dialog.case-modal::backdrop {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1.15rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .modal-close {
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--mauve-tint);
+      border-color: var(--mauve);
+    }
+
+    .modal-body {
+      padding: 2rem 1.75rem 2.5rem;
+    }
+
+    .modal-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      margin: 0.35rem 0 1rem;
+    }
+
+    .modal-body h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.45rem;
+      color: var(--mauve-dark);
+    }
+
+    .modal-body p, .modal-body li {
+      color: #262626;
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .pdf-download-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--mauve-tint);
+      border: 1px solid var(--mauve);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Lucy Budde</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#sprints">Design Sprints</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#about">About Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <span class="eyebrow">Davidson College · Class of 2027 · Human-Computer Interaction</span>
+    <h1>Visual design as a practice of <em>making things understood.</em></h1>
+    <p class="lead">
+      Portfolio of <strong>Lucy Budde</strong> — Studio Art major and Computer Science minor exploring how form, medium, and user feedback shape clear, human-centered digital experiences.
+    </p>
+    <div class="hero-actions">
+      <a href="#sprints" class="btn-primary">Explore Design Sprints #1–#4</a>
+      <a href="#manifesto" class="btn-secondary">Read Design Manifesto</a>
+    </div>
+  </section>
+
+  <!-- Design Sprints #1–#4 -->
+  <section id="sprints" class="section-wrap">
+    <div class="section-header">
+      <span class="eyebrow">Selected Coursework</span>
+      <h2>Design Sprints #1–#4</h2>
+      <p>Four iterative projects spanning multi-device web redesign, visceral data storytelling, virtual reality atmosphere, and comparative local brand systems.</p>
+    </div>
+
+    <div class="sprints-grid">
+      <!-- Sprint 1 -->
+      <article class="sprint-card">
+        <div class="sprint-art">
+          <svg width="220" height="120" viewBox="0 0 220 120" fill="none" role="img" aria-label="Geometric wireframe illustration of laptop, smartwatch, and touchscreen kiosk interfaces for Carrburritos">
+            <rect x="18" y="20" width="110" height="76" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+            <line x1="18" y1="34" x2="128" y2="34" stroke="#000000" stroke-width="1.5"/>
+            <rect x="28" y="44" width="42" height="38" rx="3" fill="#F6F0F3" stroke="#9E6B83" stroke-width="1.2"/>
+            <line x1="78" y1="48" x2="116" y2="48" stroke="#000000" stroke-width="1.5"/>
+            <line x1="78" y1="58" x2="108" y2="58" stroke="#737373" stroke-width="1.5"/>
+            <rect x="144" y="34" width="58" height="62" rx="6" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+            <circle cx="173" cy="65" r="14" fill="#F6F0F3" stroke="#9E6B83" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-meta">
+            <span class="sprint-tag">Sprint #1 · Dimension</span>
+          </div>
+          <h3>Design for Dimension: Carrburritos Webpage Makeover</h3>
+          <p>Translating a beloved local restaurant across three distinct physical contexts—a browsing laptop site, a quick-glance smartwatch, and an in-store touchscreen kiosk.</p>
+          <div class="sprint-actions">
+            <button class="link-btn" onclick="openSprintModal(0)">Read Summary →</button>
+            <a class="medium-pill" href="https://medium.com/@jeduarte/design-for-dimension-carrburitos-webpage-makeover-06ec95ae65a6" target="_blank" rel="noopener">Medium ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sprint 2 -->
+      <article class="sprint-card">
+        <div class="sprint-art">
+          <svg width="220" height="120" viewBox="0 0 220 120" fill="none" role="img" aria-label="Abstract spatial data illustration of a human silhouette surrounded by NYC 311 sighting nodes">
+            <circle cx="110" cy="60" r="42" fill="#F6F0F3" stroke="#9E6B83" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="110" cy="48" r="7" fill="#000000"/>
+            <path d="M98 84C98 73 103 66 110 66C117 66 122 73 122 84" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="76" cy="78" r="4" fill="#9E6B83"/>
+            <circle cx="144" cy="74" r="5" fill="#000000"/>
+            <circle cx="86" cy="42" r="3.5" fill="#000000"/>
+            <circle cx="138" cy="44" r="4" fill="#9E6B83"/>
+          </svg>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-meta">
+            <span class="sprint-tag">Sprint #2 · Understanding</span>
+          </div>
+          <h3>Design for Understanding: NYC Rat Sightings (2010–2017)</h3>
+          <p>Transforming over 100,000 NYC 311 rodent sighting records into visceral 3D Blender animations where accumulating figures convey human-scale volume.</p>
+          <div class="sprint-actions">
+            <button class="link-btn" onclick="openSprintModal(1)">Read Summary →</button>
+            <a class="medium-pill" href="https://medium.com/@damartinezbecerra/design-sprint-2-design-for-understanding-ce2f9758b4c0?postPublishedType=initial" target="_blank" rel="noopener">Medium ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sprint 3 -->
+      <article class="sprint-card">
+        <div class="sprint-art">
+          <svg width="220" height="120" viewBox="0 0 220 120" fill="none" role="img" aria-label="Monochrome and mauve illustration of deep-ocean bathymetric waves and submerged silhouette">
+            <rect x="24" y="18" width="172" height="84" rx="8" fill="#000000"/>
+            <path d="M24 44C60 36 90 52 130 44C160 38 180 44 196 42" stroke="#9E6B83" stroke-width="1.5"/>
+            <path d="M24 68C70 60 110 78 155 68C175 64 186 68 196 66" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>
+            <circle cx="146" cy="78" r="14" fill="#9E6B83" fill-opacity="0.35"/>
+            <circle cx="78" cy="34" r="3" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-meta">
+            <span class="sprint-tag">Sprint #3 · Virtual Reality</span>
+          </div>
+          <h3>The Descent: Megalohydrothalassophobia in VR</h3>
+          <p>Designing unease and deep-ocean scale in virtual reality using atmospheric fog, spatial audio, lighting shifts, and calibrated descent cues without intrusive HUD menus.</p>
+          <div class="sprint-actions">
+            <button class="link-btn" onclick="openSprintModal(2)">Read Summary →</button>
+            <a class="medium-pill" href="https://medium.com/@abkamran_80399/megalohydrothalassophobia-designing-fear-in-virtual-reality-cbca63a06193" target="_blank" rel="noopener">Medium ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sprint 4 -->
+      <article class="sprint-card">
+        <div class="sprint-art">
+          <svg width="220" height="120" viewBox="0 0 220 120" fill="none" role="img" aria-label="Split-panel illustration comparing Carolina Cones ice cream cone and Andy's Frozen Custard cup">
+            <rect x="20" y="22" width="84" height="76" rx="6" fill="#F6F0F3" stroke="#9E6B83" stroke-width="1.5"/>
+            <circle cx="62" cy="52" r="14" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
+            <path d="M54 64L62 84L70 64" stroke="#000000" stroke-width="1.3"/>
+            <rect x="116" y="22" width="84" height="76" rx="6" fill="#000000"/>
+            <path d="M144 48H172L168 82H148L144 48Z" fill="#9E6B83"/>
+            <circle cx="158" cy="44" r="10" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="sprint-body">
+          <div class="sprint-meta">
+            <span class="sprint-tag">Sprint #4 · Re-Design &amp; Extend</span>
+          </div>
+          <h3>Andy’s Frozen Custard &amp; Carolina Cones Redesign</h3>
+          <p>Contrasting a late-night drive-thru custard chain with a 40-year family ice cream parlor through persona-driven visual identities, sketching, and usability testing.</p>
+          <div class="sprint-actions">
+            <button class="link-btn" onclick="openSprintModal(3)">Read Summary →</button>
+            <a class="medium-pill" href="media/sprint4-case-study.pdf" download="Lucy-Budde-Design-Sprint-4.pdf">Download PDF ↓</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Design Manifesto Section -->
+  <section id="manifesto" class="manifesto-section">
+    <div class="section-wrap">
+      <div class="manifesto-article">
+        <span class="eyebrow">Design Manifesto</span>
+        <h2>Visual Design Is Part of the Thinking Itself</h2>
+
+        <p>
+          Across the four HCI design sprints, I began to understand that visual design is part of the thinking itself. It shapes how someone understands a system, what they notice first, how they move through an experience, and whether that experience feels clear and usable. Design is less about simply making something look good, but about making decisions that help people understand and interact with what is in front of them.
+        </p>
+        <p>
+          Working across projects that ranged from restaurant websites to data visualization and virtual reality pushed me to think about design in different ways. Each project came with its own audience, medium, and set of constraints, but they all raised a similar question: how can visual choices make an experience easier to understand? They also taught me that design rarely happens in isolation. It involves responding to users, communicating with collaborators, and being willing to reconsider an idea as a project develops. Together, these experiences shaped a few principles that I would carry into future design work.
+        </p>
+
+        <!-- Principle 01 -->
+        <div class="principle-block">
+          <span class="principle-num">Principle 01</span>
+          <h3>Design Is an Exercise in Translation</h3>
+          <p>
+            One of the most important things I learned is that design involves translating information, ideas, and intentions into something another person can understand. This became especially clear during Design Sprint #2, when our team worked with NYC rat sighting data from 2010 to 2017. The dataset contained more than 100,000 reports, but the numbers alone did not communicate much to someone encountering them for the first time. We needed to find ways to make the information understandable and meaningful.
+          </p>
+
+          <!-- Editorial Framed Scroll-Scrubbed Video Walkthrough Example -->
+          <div class="video-scroll-track" data-video-scrubber aria-label="Interactive scroll-scrubbed walkthrough demonstrating NYC 311 rat sighting accumulation">
+            <figure class="sticky-media-figure">
+              <div class="media-natural-wrap">
+                <canvas id="ratScrubCanvas" width="900" height="506" role="img" aria-label="Interactive scroll-scrubbed simulation showing NYC 311 sighting markers accumulating around a human figure as the report counter rises"></canvas>
+                <video id="ratScrubVideo" src="media/bronx.mp4" muted playsinline preload="auto" aria-label="Blender 3D animation walkthrough of NYC 311 rat sightings accumulating around a human figure"></video>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Sprint #2 · Scroll Example</span>
+                <strong>NYC 311 Sighting Accumulation</strong> — Scroll down through this card to scrub how individual 311 reports accumulate around a human silhouette.
+              </figcaption>
+            </figure>
+          </div>
+
+          <p>
+            I spent a significant amount of time thinking about how this data could be visualized in a very distinct and emotional way from the charts and graphs. What I kept coming back to was the idea that the sheer amount of rats we were dealing with, while easily representable in a number, could not be comprehended in a human brain without being able to visually see the scale in a non-abstract way. In the final Blender animations, rats accumulated around a human figure as a counter increased, turning a large set of numbers into something viewers could immediately register, and would hit them at a very visceral and emotional level.
+          </p>
+
+          <p>
+            <em>The Descent</em>, our virtual reality project from Sprint #3, required a different kind of translation. Rather than presenting information through charts or text, we used changes in lighting, fog, sound, and scale to communicate the experience of descending deeper into the ocean. The environment itself had to tell the story, again, in a very visceral manner. Multiple rounds of iterations were very important for this sprint, and it taught me that even the smallest changes change and shape users' overall perception of an experience, and can make an experience swing wildly from annoying to engaging, even if I did not believe that a significantly large change was made. Both of these sprints showed me the importance of considering how someone will receive it and finding the right form to communicate an idea.
+          </p>
+
+          <!-- Two Photos: Initial vs Final VR Experience -->
+          <figure class="media-pair-grid" aria-label="Comparison of initial and final VR ocean dive builds">
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/descent-initial.jpg"
+                  alt="Initial beginning of experience in The Descent VR build showing open ocean horizon and depth telemetry at 1.7 meters"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Iteration 01</span>
+                  <strong>Initial beginning of experience</strong>
+                  <small>Save screenshot as <code>media/descent-initial.jpg</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Iteration 01</span>
+                <strong>Initial beginning of experience</strong> — Early prototype featuring bare ocean horizon, depth telemetry (1.7 m), and minimal visual reference points.
+              </figcaption>
+            </div>
+
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/descent-final.jpg"
+                  alt="Final experience in The Descent VR build showing the sun above the horizon, diver hands entering the water, and depth telemetry at 1.9 meters"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Iteration 02</span>
+                  <strong>Final experience</strong>
+                  <small>Save screenshot as <code>media/descent-final.jpg</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Iteration 02</span>
+                <strong>Final experience</strong> — Refined build adding the sun above the horizon, visible diver hands entering the water, and clearer spatial orientation cues.
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Principle 02 -->
+        <div class="principle-block">
+          <span class="principle-num">Principle 02</span>
+          <h3>Visual Design Is Functional, Not Decorative</h3>
+          <p>
+            I also learned to think about visual decisions in terms of what they actually do. As an artist, color, typography, spacing, and imagery, are all things that I think about very intuitively, and had to learn how to be more purposeful and deliberate with incorporating user feedback, as they all influence how someone navigates a design. A visually appealing interface can still be unsuccessful if it makes important information difficult to find.
+          </p>
+          <p>
+            During Sprint #4, our team redesigned the websites for Andy’s Frozen Custard and Carolina Cones. Although the two businesses both sold frozen desserts, they had different audiences and identities, so we needed to approach their visual directions differently. For Andy’s, I initially leaned toward glowing neon signs and a nostalgic diner aesthetic. For Carolina Cones, I used bright primary colors inspired by the train that runs through the restaurant. However, feedback from classmates showed that these directions did not quite communicate what I intended. While my gut decisions felt right in the moment, it wasn’t until I sat down to try to apply them to the Figma designs that I realized that the users picked up on things that I didn’t, and that Andy’s felt more like a sit-down diner than a casual late-night destination, while Carolina Cones felt too childish for parents who would also be using the website.
+          </p>
+
+          <!-- Initial Moodboard Slots -->
+          <figure class="media-pair-grid" aria-label="Initial moodboards for Andy's Frozen Custard and Carolina Cones">
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/andys-moodboard.jpg"
+                  alt="Andy's Frozen Custard initial moodboard showing neon retro typography, midnight blue, neon red, custard gold, and neon teal palette"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Moodboard 01</span>
+                  <strong>Andy’s Frozen Custard Moodboard</strong>
+                  <small>Save image as <code>media/andys-moodboard.jpg</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Moodboard · Initial</span>
+                <strong>Andy’s Frozen Custard</strong> — Early retro neon palette that read closer to a sit-down diner than a quick late-night stop.
+              </figcaption>
+            </div>
+
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/carolina-cones-moodboard.jpg"
+                  alt="Carolina Cones initial moodboard showing classic blue, carousel teal, cone gold, cherry red palette and express train motif"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Moodboard 02</span>
+                  <strong>Carolina Cones Moodboard</strong>
+                  <small>Save image as <code>media/carolina-cones-moodboard.jpg</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Moodboard · Initial</span>
+                <strong>Carolina Cones</strong> — Early primary-color palette inspired by the indoor train that felt overly childish for parents.
+              </figcaption>
+            </div>
+          </figure>
+
+          <p>
+            I adjusted in both directions, moving Andy’s toward a darker navy palette with bold typography and Carolina Cones toward softer blues, cream, and burgundy. These changes helped the websites communicate more clearly with their intended audiences, and reminded me that just because a visual choice feels correct intuitively, design has to support the purpose of a website, not just look “right” on the surface.
+          </p>
+
+          <!-- Final Menu Page Slots -->
+          <figure class="media-pair-grid" aria-label="Final Figma menu pages for Andy's Frozen Custard and Carolina Cones">
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/andys-menu-page.jpg"
+                  alt="Andy's Frozen Custard final Figma menu screen featuring a dark navy background, condensed white headings, and Heavy Hitters concretes"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Final Menu 01</span>
+                  <strong>Andy’s Frozen Custard Menu Page</strong>
+                  <small>Save image as <code>media/andys-menu-page.jpg</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Final Menu · Figma</span>
+                <strong>Andy’s Frozen Custard</strong> — Dark navy surface, condensed bold headings, and featured “Heavy Hitters” concretes for fast late-night scanning.
+              </figcaption>
+            </div>
+
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/carolina-cones-menu-page.jpg"
+                  alt="Carolina Cones final Figma menu screen showing a visual grid of 45 ice cream flavors on soft blue and warm cream panels"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Final Menu 02</span>
+                  <strong>Carolina Cones Menu Page</strong>
+                  <small>Save image as <code>media/carolina-cones-menu-page.jpg</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Final Menu · Figma</span>
+                <strong>Carolina Cones</strong> — Soft blue, cream, and burgundy palette organizing all 45 flavors into an approachable visual scoop grid.
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Principle 03 -->
+        <div class="principle-block">
+          <span class="principle-num">Principle 03</span>
+          <h3>The Medium Changes the Design</h3>
+          <p>
+            A design that works well in one context may not work at all in another. Across the sprints, I had to consider not only what I was designing, but where and how someone would experience it, and who I was designing with. A large portion of what I did during this sprint was taking three separate designs made by three different people, and trying to make them cohesive and one.
+          </p>
+          <p>
+            In Sprint #1, our Carrburritos redesign involved three different interfaces: a laptop website, a smartwatch, and a large in-store touchscreen. Each required a different visual approach. The laptop allowed for food photography, menu categories, and pricing that gave users room to browse. While I designed the large touchscreen, my group members designed the other two pages, which meant that at the end of the design process, I had to learn how to apply user feedback across visually different designs to try to make them as cohesive as possible, which meant a lot of communication between the group, and learning how to sacrifice certain aspects that I might have been more attached to in order to suit the needs of the design.
+          </p>
+
+          <!-- Three-Device Carrburritos GIF Showcase -->
+          <figure class="media-trio-grid" aria-label="Animated GIFs of Carrburritos redesign across laptop website, smartwatch, and in-store touchscreen">
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/carrburritos-laptop.gif"
+                  alt="Animated GIF walkthrough of the Carrburritos laptop website featuring food photography, menu categories, and pricing"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Medium 01 · GIF</span>
+                  <strong>Laptop Website</strong>
+                  <small>Save GIF as <code>media/carrburritos-laptop.gif</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Medium 01 · Laptop</span>
+                <strong>Laptop Website</strong> — Designed for relaxed browsing with full food photography, menu categories, and pricing.
+              </figcaption>
+            </div>
+
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/carrburritos-smartwatch.gif"
+                  alt="Animated GIF walkthrough of the Carrburritos smartwatch interface showing glanceable order actions on a compact wrist screen"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Medium 02 · GIF</span>
+                  <strong>Smartwatch Interface</strong>
+                  <small>Save GIF as <code>media/carrburritos-smartwatch.gif</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Medium 02 · Smartwatch</span>
+                <strong>Smartwatch</strong> — Distilled down to high-contrast, glanceable actions tailored for a compact wrist screen.
+              </figcaption>
+            </div>
+
+            <div class="media-card-frame">
+              <div class="media-natural-wrap">
+                <img
+                  src="media/carrburritos-touchscreen.gif"
+                  alt="Animated GIF walkthrough of the Carrburritos large in-store touchscreen kiosk interface"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="slot-fallback">
+                  <span class="fallback-badge">Medium 03 · GIF</span>
+                  <strong>Large In-Store Touchscreen</strong>
+                  <small>Save GIF as <code>media/carrburritos-touchscreen.gif</code></small>
+                </div>
+              </div>
+              <figcaption>
+                <span class="caption-tag">Medium 03 · Touchscreen</span>
+                <strong>In-Store Touchscreen</strong> — Designed for fast, tap-friendly ordering while aligning with the group's visual system.
+              </figcaption>
+            </div>
+          </figure>
+
+          <p>
+            <em>The Descent</em> pushed this idea further. Designing for virtual reality meant that traditional interface elements, like floating menus and text boxes, could interrupt the experience. I initially relied on the surrounding environment to communicate changes in depth and atmosphere. Lighting and fog became important visual tools, while sound helped establish a sense of space. All of these elements were designed by different group members, which meant that good communication between us was needed to make sure that the individual pieces did not read as individual in the final product. These projects taught me that there is no single visual language that works everywhere, which means that especially in an environment where the final product is the result of individuals coming together to form a whole, good design has to respond to the physical and technical conditions of the medium, as well as the way people will interact with it.
+          </p>
+        </div>
+
+        <!-- Principle 04 -->
+        <div class="principle-block">
+          <span class="principle-num">Principle 04</span>
+          <h3>There Is a Difference Between Ambiguity and Confusion</h3>
+          <p>
+            As an artist who works mainly in an abstract realm, I am very interested in the ways that visual design can leave room for interpretation. Not every experience needs to explain itself immediately, and sometimes uncertainty can be an intentional part of how someone engages with a project. However, I learned through <em>The Descent</em> that there is a difference between creating an atmosphere of uncertainty and making someone unsure whether the experience is working at all.
+          </p>
+          <p>
+            The initial brainstorming that I did, and first mockup that I presented to the group, was to create a sense of unease as the player descended into darker and deeper water. I used shadows, fog, large creature silhouettes, and spatial audio to make the environment feel unfamiliar. Group members then also suggested limiting the player's control over the descent so that they would feel somewhat helpless. During testing, though, some classmates were unsure whether the experience had frozen or whether they were supposed to be doing something. The slow movement made it difficult to tell that the experience was progressing.
+          </p>
+
+          <!-- Photo: Bubbles & Movement Cues in The Descent -->
+          <figure class="media-single-figure" aria-label="Bubbles and upward movement cues added to The Descent in VR">
+            <div class="media-natural-wrap">
+              <img
+                src="media/descent-bubbles-movement.jpg"
+                alt="Screenshot of The Descent VR experience showing rising underwater bubbles and particle movement cues indicating downward progression"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="slot-fallback">
+                <span class="fallback-badge">Sprint #3 · Iteration</span>
+                <strong>Bubbles &amp; Movement Cues in <em>The Descent</em></strong>
+                <small>Save screenshot as <code>media/descent-bubbles-movement.jpg</code></small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="caption-tag">Sprint #3 · Progression Cues</span>
+              <strong>Bubbles &amp; Upward Particle Motion</strong> — Subtle rising bubbles and water particles added after user testing so players can feel downward momentum without breaking atmospheric unease.
+            </figcaption>
+          </figure>
+
+          <p>
+            We had to brainstorm together to find ways to preserve the uncertainty while making the experience itself clearer. We adjusted the pacing and added subtle cues that communicated movement and gave the player a better sense of progression. This helped me understand that a design can leave questions unanswered without leaving the user completely disoriented—just like in making a work of art, you can’t just assume that your viewer (or user) will understand your intentions and interpret things the way that you do. The goal is to be intentional about what is unclear and what still needs to be communicated.
+          </p>
+        </div>
+
+        <!-- Principle 05 -->
+        <div class="principle-block">
+          <span class="principle-num">Principle 05</span>
+          <h3>Design Carries Responsibility Beyond Its Initial Intention</h3>
+          <p>
+            Finally, these projects made me more aware of the responsibility that comes with making design decisions. The way information is presented can influence what people understand, what they overlook, and what they believe.
+          </p>
+          <p>
+            This was particularly important in the rat sightings project. In the Blender animation, I used a more dramatic visual approach, but still needed to make clear that the animation represented 311 reports rather than the actual number of rats in New York City. The distinction matters because a visualization can easily make information feel more definitive than it really is. While the individual rats were very good at conveying scale, they also allowed for the easy assumption to be made—that each rat on screen was equivalent to one rat in real life. While we thought that this sacrifice was the right choice for the specific project, it was important to recognize and think about.
+          </p>
+
+          <!-- Photo: 311 Sightings vs Individual Rats Disclaimer -->
+          <figure class="media-single-figure" aria-label="Disclaimer clarifying that figures represent NYC 311 rat sighting reports rather than individual rats">
+            <div class="media-natural-wrap">
+              <img
+                src="media/rat-sightings-disclaimer.jpg"
+                alt="Screenshot of the NYC 311 rat sightings visualization disclaimer clarifying that visualized figures represent reported 311 sightings rather than individual rats"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="slot-fallback">
+                <span class="fallback-badge">Sprint #2 · Data Ethics</span>
+                <strong>311 Sightings vs. Individual Rats Disclaimer</strong>
+                <small>Save screenshot as <code>media/rat-sightings-disclaimer.jpg</code></small>
+              </div>
+            </div>
+            <figcaption>
+              <span class="caption-tag">Sprint #2 · Data Framing</span>
+              <strong>Clarifying 311 Report Data</strong> — Explicit framing noting that each visualized figure corresponds to a reported NYC 311 sighting (2010–2017) rather than a literal count of individual animals.
+            </figcaption>
+          </figure>
+
+          <p>
+            Accessibility raised similar questions across the projects. In the restaurant website redesigns, testing brought attention to text size, contrast, and missing information. These details can seem small when focusing on the overall appearance of a design, but they have a real effect on who can use it. I learned that accessibility is something that needs to be considered throughout the process, rather than added at the end.
+          </p>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="principle-block">
+          <span class="principle-num">Conclusion</span>
+          <h3>Designing for People</h3>
+          <p>
+            Looking back across the four sprints, I think the biggest change in my understanding of design is that I no longer see it as a process of simply making something look finished. It involves making choices, testing assumptions, communicating ideas, and being willing to change direction. It requires thinking about the person using the design, the people contributing to it, and the larger context in which it will exist.
+          </p>
+          <p>
+            If I were to approach a completely unfamiliar design problem tomorrow, I would begin by trying to understand what the experience needs to communicate and who needs to be part of that process. I would pay attention to how the medium shapes the experience, how visual decisions affect usability, and where feedback might challenge my original assumptions. Most importantly, I would approach the work as something that develops through exchange rather than something that one person figures out alone.
+          </p>
+          <p>
+            For me, design is ultimately a practice of making things understood. That understanding comes from more than the visual choices on a screen. It comes from the relationship between the designer, the user, the medium, and the people working together to make something. The strongest work happens when those perspectives are taken seriously and brought into the same conversation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single About Me Section -->
+  <section id="about" class="section-wrap">
+    <div class="about-grid">
+      <div class="monogram-box">
+        <svg width="110" height="110" viewBox="0 0 110 110" fill="none" role="img" aria-label="Custom black, white, and mauve LB monogram for Lucy Budde">
+          <circle cx="55" cy="55" r="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+          <text x="55" y="63" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="34" fill="#000000">LB</text>
+          <circle cx="55" cy="80" r="3.5" fill="#9E6B83"/>
+        </svg>
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">About Me</span>
+        <h2>Lucy Budde</h2>
+        <div class="about-tags">
+          <span class="about-tag">Davidson College ’27</span>
+          <span class="about-tag">Studio Art Major</span>
+          <span class="about-tag">Computer Science Minor</span>
+        </div>
+        <p>
+          I am a member of the Class of 2027 at Davidson College studying Studio Art with a minor in Computer Science. Working primarily in abstract visual practice alongside software and interface design, I am interested in how form, atmosphere, and structure translate complex systems into clear human experiences.
+        </p>
+        <p>
+          Across this semester’s Human-Computer Interaction sprints, my work has focused on bridging intuitive visual craft with user research, iterative prototyping, and collaborative system design across web, 3D data visualization, and virtual reality.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Lucy Budde · Davidson College Class of 2027 · Human-Computer Interaction Portfolio</p>
+  </footer>
+
+  <!-- Case Study Reader Modal -->
+  <dialog id="sprintModal" class="case-modal">
+    <div class="modal-header">
+      <span id="modalTag" class="sprint-tag">Sprint</span>
+      <button class="modal-close" onclick="document.getElementById('sprintModal').close()">Close ✕</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <script>
+    const SPRINT_DETAILS = [
+      {
+        tag: "Sprint #1 · Design for Dimension",
+        title: "Carrburritos Webpage Makeover",
+        html: `
+          <p><strong>Medium Post:</strong> <a href="https://medium.com/@jeduarte/design-for-dimension-carrburitos-webpage-makeover-06ec95ae65a6" target="_blank" rel="noopener" style="color: var(--mauve-dark); text-decoration: underline;">Read the full write-up on Medium ↗</a></p>
+          <h4>Project Overview</h4>
+          <p>Our team redesigned the Carrburritos ordering experience across three distinct physical contexts: a full laptop website, a smartwatch interface, and a large in-store touchscreen kiosk.</p>
+          <h4>My Role &amp; Key Takeaways</h4>
+          <p>While my teammates designed the laptop and smartwatch interfaces, I designed the large in-store touchscreen kiosk. Bringing three separate interfaces together required constant cross-team communication, reconciling user feedback across vastly different screen dimensions, and letting go of individual stylistic preferences so the three screens functioned as one cohesive brand system.</p>
+        `
+      },
+      {
+        tag: "Sprint #2 · Design for Understanding",
+        title: "NYC Rat Sightings (2010–2017)",
+        html: `
+          <p><strong>Medium Post:</strong> <a href="https://medium.com/@damartinezbecerra/design-sprint-2-design-for-understanding-ce2f9758b4c0?postPublishedType=initial" target="_blank" rel="noopener" style="color: var(--mauve-dark); text-decoration: underline;">Read the full write-up on Medium ↗</a></p>
+          <h4>Project Overview</h4>
+          <p>Working with more than 100,000 NYC 311 rodent sighting records from 2010 to 2017, our group sought a way to translate raw civic numbers into immediate human-scale comprehension.</p>
+          <h4>My Role &amp; Key Takeaways</h4>
+          <p>Instead of relying solely on abstract charts, I built 3D Blender animations where figures accumulated around a human silhouette as a live report counter climbed—creating a visceral sense of volume while carefully framing the ethical distinction between 311 sighting reports and literal animal counts.</p>
+        `
+      },
+      {
+        tag: "Sprint #3 · Design for Virtual Reality",
+        title: "The Descent: Megalohydrothalassophobia in VR",
+        html: `
+          <p><strong>Medium Post:</strong> <a href="https://medium.com/@abkamran_80399/megalohydrothalassophobia-designing-fear-in-virtual-reality-cbca63a06193" target="_blank" rel="noopener" style="color: var(--mauve-dark); text-decoration: underline;">Read the full write-up on Medium ↗</a></p>
+          <h4>Project Overview</h4>
+          <p><em>The Descent</em> explores megalohydrothalassophobia—the fear of large underwater objects and deep open water—through an immersive virtual reality descent into progressively darker ocean zones.</p>
+          <h4>My Role &amp; Key Takeaways</h4>
+          <p>Early user testing revealed that slow descent pacing without clear visual reference points caused players to wonder whether the simulation had frozen. By adding rising bubbles, subtle upward particle motion, diver hands entering the water, and synchronized spatial audio and fog transitions, we preserved atmospheric unease without confusing the user.</p>
+        `
+      },
+      {
+        tag: "Sprint #4 · Re-Design and Extend (PDF Case Study)",
+        title: "Andy’s Frozen Custard & Carolina Cones Redesign",
+        html: `
+          <div class="pdf-download-banner">
+            <div>
+              <strong style="display: block; font-size: 0.95rem;">Full 29-Page Design Document (PDF)</strong>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Includes personas, initial moodboards, sketches, Figma wireframes &amp; usability testing data.</span>
+            </div>
+            <a href="media/sprint4-case-study.pdf" download="Lucy-Budde-Design-Sprint-4.pdf" class="btn-primary" style="padding: 0.55rem 1.15rem; font-size: 0.84rem;">Download Full PDF ↓</a>
+          </div>
+          <h4>Background &amp; Contrasting Identities</h4>
+          <p>Located minutes from Davidson College in Cornelius, NC, <strong>Andy’s Frozen Custard</strong> (founded 1986, late-night drive-thru, small-batch custard made hourly) and <strong>Carolina Cones</strong> (40+ year local parlor with 45 flavors, overhead model train, and outdoor play area) serve overlapping dessert markets with completely different customer expectations.</p>
+          <h4>Personas &amp; Scenarios</h4>
+          <ul>
+            <li><strong>Jacob Miller (Andy’s):</strong> 20-year-old Davidson sophomore looking for a fast, late-night snack at 10:00 PM who needs immediate menu scanning, customization clarity, and store hours.</li>
+            <li><strong>Sarah Thompson (Carolina Cones):</strong> 38-year-old local parent celebrating a Saturday soccer win who prioritizes family amenities, outdoor play space, and browsing 45 flavors.</li>
+          </ul>
+          <h4>Iterative Feedback &amp; Pivot</h4>
+          <p>Classmate feedback on our initial moodboards showed that our neon retro concept for Andy’s read too much like a sit-down diner, while bright primary colors for Carolina Cones felt overly childish for parents. We pivoted Andy’s to a dark navy palette with condensed bold typography and featured “Heavy Hitters” concretes, and shifted Carolina Cones to soft blue, warm cream, and burgundy with a visual 45-flavor scoop grid.</p>
+          <h4>Usability Testing &amp; Accessibility</h4>
+          <p>10-second recall and task-based usability tests confirmed strong brand recognition (the overhead train motif on Carolina Cones and bold late-night imagery on Andy’s) while uncovering missing store hours, menu pricing, dietary labels, and small body text sizes to address in future iterations.</p>
+        `
+      }
+    ];
+
+    function openSprintModal(index) {
+      const sprint = SPRINT_DETAILS[index];
+      document.getElementById("modalTag").textContent = sprint.tag;
+      document.getElementById("modalBody").innerHTML = `<h3>${sprint.title}</h3>${sprint.html}`;
+      document.getElementById("sprintModal").showModal();
+    }
+
+    document.getElementById("sprintModal").addEventListener("click", function (e) {
+      if (e.target === this) this.close();
+    });
+
+    /* Interactive Scroll-Scrubbed Walkthrough (White Editorial Frame + Auto-Video Upgrade) */
+    (function () {
+      const track = document.querySelector("[data-video-scrubber]");
+      const video = document.getElementById("ratScrubVideo");
+      const canvas = document.getElementById("ratScrubCanvas");
+      if (!track || !canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      let isSeeking = false;
+      let isVideoReady = false;
+
+      if (video) {
+        video.addEventListener("loadeddata", () => {
+          if (video.duration && !isNaN(video.duration)) {
+            isVideoReady = true;
+            canvas.style.display = "none";
+            video.style.display = "block";
+          }
+        });
+        video.addEventListener("seeking", () => { isSeeking = true; });
+        video.addEventListener("seeked", () => { isSeeking = false; });
+      }
+
+      const totalMarkers = 260;
+      const markers = Array.from({ length: totalMarkers }, (_, i) => {
+        const angle = i * 2.399963229728653;
+        const radius = 34 + Math.sqrt(i / totalMarkers) * 195;
+        return {
+          x: 450 + Math.cos(angle) * radius * 1.45,
+          y: 265 + Math.sin(angle) * radius * 0.88,
+          r: 2.5 + (i % 4) * 1.1,
+          isMauve: i % 3 === 0
+        };
+      });
+
+      function drawSimulation(progress) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        /* Clean white and light-gray editorial backdrop */
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "#F0F0F0";
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < w; gx += 45) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < h; gy += 45) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        /* Accumulating 311 sighting markers */
+        const visibleCount = Math.floor(progress * totalMarkers);
+        for (let i = 0; i < visibleCount; i++) {
+          const m = markers[i];
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = m.isMauve ? "#9E6B83" : "#171717";
+          ctx.globalAlpha = m.isMauve ? 0.9 : 0.7;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        /* Central human scale figure */
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.arc(450, 232, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(435, 248, 30, 52, 8);
+        ctx.fill();
+
+        /* Telemetry HUD */
+        const reportCount = Math.round(progress * 102480).toLocaleString();
+        ctx.fillStyle = "#7D5166";
+        ctx.font = "600 12px monospace";
+        ctx.fillText("NYC 311 RODENT SIGHTINGS (2010–2017) · SCROLL PREVIEW", 28, 36);
+
+        ctx.fillStyle = "#000000";
+        ctx.font = "500 28px Georgia, serif";
+        ctx.fillText(`${reportCount} Reports`, 28, 72);
+
+        /* Scrub Progress Bar */
+        ctx.fillStyle = "#E5E5E5";
+        ctx.fillRect(28, h - 28, w - 56, 4);
+        ctx.fillStyle = "#9E6B83";
+        ctx.fillRect(28, h - 28, (w - 56) * progress, 4);
+      }
+
+      drawSimulation(0.12);
+
+      function renderLoop() {
+        const rect = track.getBoundingClientRect();
+        const scrollableDistance = Math.max(1, rect.height - window.innerHeight);
+        const progress = Math.max(0, Math.min(1, -rect.top / scrollableDistance));
+
+        if (isVideoReady && video && video.duration) {
+          const targetTime = progress * video.duration;
+          if (!isSeeking && Math.abs(video.currentTime - targetTime) > 0.03) {
+            video.currentTime = targetTime;
+          }
+        } else {
+          drawSimulation(progress);
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      requestAnimationFrame(renderLoop);
+    })();
+  </script>
+</body>
+</html>
